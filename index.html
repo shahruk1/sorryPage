@@ -4,19 +4,19 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>I'm Sorry</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
 
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" loop>
+  <source src="edit.mp3" type="audio/mpeg">
+</audio>
 
 <div class="card">
-<audio autoplay="autoplay" height="100" width="100" id="myAudio">
-            <source src="edit.mp3" type="audio/mp3" />
-            <embed height="100" width="100" src="edit.mp3" />
-        </audio>
 
 <div class="screen active">
 <div class="emoji">🐰</div>
@@ -24,7 +24,6 @@
 <p>There's something important I want to tell you.</p>
 <button class="btn" onclick="nextScreen()">Continue ❤</button>
 </div>
-
 
 <div class="screen">
 <h1>Little things I want to tell you…</h1>
@@ -35,13 +34,11 @@
 <button class="btn" onclick="nextScreen()">My message →</button>
 </div>
 
-
 <div class="screen">
 <h1>From my heart…</h1>
 <p>↓ Tap to see message ↓</p>
 <div class="choice final" onclick="nextScreen()">I'm Sorry</div>
 </div>
-
 
 <div class="screen">
 <div class="letter">
@@ -50,11 +47,7 @@
 </div>
 </div>
 
-
 </div>
-
-
-
 
 <script src="script.js"></script>
 </body>
