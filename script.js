@@ -1,39 +1,18 @@
 const screens=document.querySelectorAll('.screen');
 let index=0;
-
 const music=document.getElementById('bgMusic');
-music.volume=0;
+let typingStarted=false;
 
 function nextScreen(){
 screens[index].classList.remove('active');
 index=Math.min(index+1,screens.length-1);
 screens[index].classList.add('active');
 
-if(index===3){
+if(index===3 && !typingStarted){
 startTyping();
-fadeInMusic();
-}
-}
-
-function toggleMusic(){
-if(music.paused){
-music.play();
-}else{
-music.pause();
-}
-}
-
-function fadeInMusic(){
 music.play().catch(()=>{});
-let vol=0;
-const fade=setInterval(()=>{
-if(vol<0.8){
-vol+=0.02;
-music.volume=vol;
-}else{
-clearInterval(fade);
+typingStarted=true;
 }
-},200);
 }
 
 const messages=[
@@ -46,6 +25,9 @@ function reveal(el){
 if(!el.dataset.done && messages.length>0){
 el.textContent=messages.shift();
 el.dataset.done=true;
+el.style.transition="all .4s ease";
+el.style.transform="scale(1.05)";
+setTimeout(()=>el.style.transform="scale(1)",300);
 }
 }
 
@@ -55,23 +37,58 @@ let char=0;
 
 function startTyping(){
 const cursor=document.getElementById('cursor');
+const forgiveBox=document.getElementById('forgiveBox');
 
 const interval=setInterval(()=>{
 if(char<fullText.length){
 cursor.insertAdjacentText('beforebegin',fullText[char++]);
 }else{
 clearInterval(interval);
+if(forgiveBox){
+setTimeout(()=>{
+forgiveBox.style.display="block";
+forgiveBox.style.opacity="0";
+forgiveBox.style.transition="opacity .8s ease";
+setTimeout(()=>forgiveBox.style.opacity="1",50);
+},600);
 }
-},35);
+}
+},40); // slightly slower for softer feel
 }
 
-for(let i=0;i<65;i++){
+function forgive(){
+const letter=document.querySelector('.letter');
+letter.style.transition="all .8s ease";
+letter.style.transform="scale(1.05)";
+letter.style.boxShadow="0 0 40px rgba(255,182,193,.6)";
+
+setTimeout(()=>{
+letter.style.transform="scale(1)";
+},600);
+
+heartBurst();
+}
+
+function heartBurst(){
+for(let i=0;i<20;i++){
+const h=document.createElement('div');
+h.className='floating-heart';
+h.textContent='❤';
+h.style.left=45+Math.random()*10+'vw';
+h.style.fontSize=16+Math.random()*18+'px';
+h.style.animationDuration=3+Math.random()*3+'s';
+document.body.appendChild(h);
+}
+}
+
+// floating background hearts
+for(let i=0;i<55;i++){
 const h=document.createElement('div');
 h.className='floating-heart';
 h.textContent='❤';
 h.style.left=Math.random()*100+'vw';
-h.style.fontSize=10+Math.random()*25+'px';
-h.style.animationDuration=8+Math.random()*12+'s';
+h.style.fontSize=10+Math.random()*22+'px';
+h.style.animationDuration=7+Math.random()*12+'s';
 h.style.animationDelay=Math.random()*10+'s';
 document.body.appendChild(h);
 }
