@@ -1,6 +1,9 @@
 const screens=document.querySelectorAll('.screen');
 let index=0;
+
 const music=document.getElementById('bgMusic');
+music.volume=0.2;
+
 let typingStarted=false;
 
 function nextScreen(){
@@ -25,9 +28,6 @@ function reveal(el){
 if(!el.dataset.done && messages.length>0){
 el.textContent=messages.shift();
 el.dataset.done=true;
-el.style.transition="all .4s ease";
-el.style.transform="scale(1.05)";
-setTimeout(()=>el.style.transform="scale(1)",300);
 }
 }
 
@@ -44,53 +44,51 @@ if(char<fullText.length){
 cursor.insertAdjacentText('beforebegin',fullText[char++]);
 }else{
 clearInterval(interval);
-if(forgiveBox){
 setTimeout(()=>{
 forgiveBox.style.display="block";
-forgiveBox.style.opacity="0";
-forgiveBox.style.transition="opacity .8s ease";
-setTimeout(()=>forgiveBox.style.opacity="1",50);
 },600);
 }
-}
-},40); // slightly slower for softer feel
+},40);
 }
 
 function forgive(){
 const letter=document.querySelector('.letter');
-letter.style.transition="all .8s ease";
 letter.style.transform="scale(1.05)";
-letter.style.boxShadow="0 0 40px rgba(255,182,193,.6)";
-
-setTimeout(()=>{
-letter.style.transform="scale(1)";
-},600);
-
+setTimeout(()=>letter.style.transform="scale(1)",600);
 heartBurst();
 }
 
 function heartBurst(){
-for(let i=0;i<20;i++){
+for(let i=0;i<25;i++){
 const h=document.createElement('div');
 h.className='floating-heart';
 h.textContent='❤';
-h.style.left=45+Math.random()*10+'vw';
+h.style.left=Math.random()*100+'vw';
 h.style.fontSize=16+Math.random()*18+'px';
 h.style.animationDuration=3+Math.random()*3+'s';
 document.body.appendChild(h);
 }
 }
 
-// floating background hearts
-for(let i=0;i<55;i++){
-const h=document.createElement('div');
-h.className='floating-heart';
-h.textContent='❤';
-h.style.left=Math.random()*100+'vw';
-h.style.fontSize=10+Math.random()*22+'px';
-h.style.animationDuration=7+Math.random()*12+'s';
-h.style.animationDelay=Math.random()*10+'s';
-document.body.appendChild(h);
+document.addEventListener("DOMContentLoaded",()=>{
+const noBtn=document.getElementById("noBtn");
+if(noBtn){
+noBtn.addEventListener("mouseover",()=>moveNoButton(noBtn));
+noBtn.addEventListener("click",(e)=>{
+e.preventDefault();
+moveNoButton(noBtn);
+});
+}
+});
+
+function moveNoButton(btn){
+const card=document.querySelector(".letter");
+const rect=card.getBoundingClientRect();
+const maxX=rect.width-100;
+const maxY=rect.height-60;
+btn.style.position="absolute";
+btn.style.left=Math.random()*maxX+"px";
+btn.style.top=Math.random()*maxY+"px";
 }
 
 window.addEventListener("click",function(){

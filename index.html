@@ -1,52 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>I'm Sorry</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apology 💖</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<!-- 🎵 Background Music -->
 <audio id="bgMusic" loop>
-  <source src="edit.mp3" type="audio/mpeg">
+  <source src="your-music.mp3" type="audio/mpeg">
 </audio>
 
-<div class="card">
-
 <div class="screen active">
-<!-- <div class="emoji">🐰</div> -->
-<h1>my sweet princess</h1>
-<p>There's something important I want to tell you.</p>
-<button class="btn" onclick="nextScreen()">Continue ❤</button>
+  <div class="card" onclick="nextScreen()">
+    <h1>Tap to Open</h1>
+  </div>
 </div>
 
 <div class="screen">
-<h1>Little things I want to tell you…</h1>
-<p>Tap each one</p>
-<div class="choice" onclick="reveal(this)">❤</div>
-<div class="choice" onclick="reveal(this)">❤</div>
-<div class="choice" onclick="reveal(this)">❤</div>
-<button class="btn" onclick="nextScreen()">My message →</button>
+  <div class="card" onclick="nextScreen()">
+    <h2 onclick="reveal(this)">Tap</h2>
+  </div>
 </div>
 
 <div class="screen">
-<h1>From my heart…</h1>
-<p>↓ Tap to see message ↓</p>
-<div class="choice final" onclick="nextScreen()">I'm Sorry</div>
+  <div class="card" onclick="nextScreen()">
+    <h2 onclick="reveal(this)">Tap Again</h2>
+  </div>
 </div>
 
 <div class="screen">
-<div class="letter">
-<h1>I'm Sorry</h1>
-<p id="typing"><span id="cursor">|</span></p>
-</div>
-</div>
+  <div class="card letter">
+    <p id="typedText"><span id="cursor">|</span></p>
 
+    <!-- Forgive Section -->
+    <div class="forgive-section" id="forgiveBox">
+      <p class="forgive-title">Will you forgive me?</p>
+      <div class="forgive-buttons">
+        <button class="btn yes-btn" onclick="forgive()">Yes</button>
+        <button class="btn no-btn" id="noBtn">No</button>
+      </div>
+    </div>
+
+  </div>
 </div>
 
 <script src="script.js"></script>

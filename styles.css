@@ -96,3 +96,7 @@ p{font-size:14px;opacity:.9}
   color:#ffdbe6;
   pointer-events:none;
 }
+.no-btn{
+position:relative;
+margin-left:10px;
+}
