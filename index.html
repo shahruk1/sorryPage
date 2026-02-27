@@ -11,57 +11,59 @@
 
 <body>
 
+<!-- Background Music -->
 <audio id="bgMusic" loop>
   <source src="edit1.mp3" type="audio/mpeg">
 </audio>
 
+<!-- =================== PAGE 1: MAIN APOLOGY =================== -->
 <div class="card">
 
-<div class="screen active">
-<h1>my sweet princess</h1>
-<p>There's something important I want to tell you.</p>
-<button class="btn" onclick="nextScreen()">Continue ❤</button>
+  <div class="screen active">
+    <h1>my sweet princess</h1>
+    <p>There's something important I want to tell you.</p>
+    <button class="btn" onclick="nextScreen()">Continue ❤</button>
+  </div>
+
+  <div class="screen">
+    <h1>Little things I want to tell you…</h1>
+    <p>Tap each one</p>
+    <div class="choice" onclick="reveal(this)">❤</div>
+    <div class="choice" onclick="reveal(this)">❤</div>
+    <div class="choice" onclick="reveal(this)">❤</div>
+    <button class="btn" onclick="nextScreen()">My message →</button>
+  </div>
+
+  <div class="screen">
+    <h1>From my heart…</h1>
+    <p>↓ Tap to see message ↓</p>
+    <div class="choice final" onclick="nextScreen()">I'm Sorry</div>
+  </div>
+
+  <div class="screen">
+    <div class="letter">
+      <h1>I'm Sorry</h1>
+      <p id="typing"><span id="cursor">|</span></p>
+      <button class="btn" id="continueBtn" style="display:none;margin-top:20px;">
+        Continue 💌
+      </button>
+    </div>
+  </div>
+
 </div>
 
-<div class="screen">
-<h1>Little things I want to tell you…</h1>
-<p>Tap each one</p>
-<div class="choice" onclick="reveal(this)">❤</div>
-<div class="choice" onclick="reveal(this)">❤</div>
-<div class="choice" onclick="reveal(this)">❤</div>
-<button class="btn" onclick="nextScreen()">My message →</button>
-</div>
-
-<div class="screen">
-<h1>From my heart…</h1>
-<p>↓ Tap to see message ↓</p>
-<div class="choice final" onclick="nextScreen()">I'm Sorry</div>
-</div>
-
-<div class="screen">
-<div class="letter">
-<h1>I'm Sorry</h1>
-<p id="typing"><span id="cursor">|</span></p>
-<button class="btn" id="continueBtn" style="display:none;margin-top:20px;">
-Continue 💌
-</button>
-</div>
-</div>
-
-</div>
-
+<!-- =================== PAGE 2: FORGIVE SCREEN =================== -->
 <div class="forgive-screen" id="forgiveScreen">
   <h1>Will you forgive me? 💖</h1>
   <button class="btn" id="yesBtn" onclick="forgive()">Yes 🤍</button>
   <button class="btn no-btn" id="noBtn">No 😏</button>
 </div>
 
+<!-- =================== PAGE 3: LOVE SCREEN =================== -->
+<canvas id="fireworksCanvas"></canvas>
 <div class="love-screen" id="loveScreen">
   <h1>I love you ❤️</h1>
 </div>
-
-<!-- Fireworks Canvas -->
-<canvas id="fireworksCanvas"></canvas>
 
 <script src="script.js"></script>
 </body>

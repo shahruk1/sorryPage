@@ -44,7 +44,6 @@ p{
   cursor:pointer;
   transition:.25s;
 }
-
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:scale(.95)}
 
@@ -90,7 +89,7 @@ p{
   to{transform:translateY(-120vh);opacity:0}
 }
 
-/* Forgive Screen - Same Theme As Main Pages */
+/* Forgive Screen */
 .forgive-screen{
   position:fixed;
   top:0;
@@ -122,8 +121,7 @@ p{
   text-shadow:0 0 20px rgba(255,180,200,.3);
 }
 
-
-/* Love Screen - Same Theme */
+/* Love Screen */
 .love-screen{
   position:fixed;
   top:0;
@@ -137,7 +135,7 @@ p{
   opacity:0;
   pointer-events:none;
   transition:opacity 1.5s ease;
-  z-index:1000;
+  z-index:1100; /* ABOVE canvas */
   font-family:'Pacifico',cursive;
 }
 
@@ -149,14 +147,18 @@ p{
 .love-screen h1{
   font-size:55px;
   color:#f2c9d6;
-  text-shadow:0 0 40px rgba(255,180,200,.5);
+  text-shadow:0 0 40px rgba(255,180,200,.6);
+  position:relative;
+  z-index:1100;
 }
+
+/* Fireworks Canvas */
 #fireworksCanvas{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-pointer-events:none;
-z-index:2000;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1050; /* Below love text but above background */
 }
