@@ -1,6 +1,8 @@
 const screens=document.querySelectorAll('.screen');
 let index=0;
+
 const music=document.getElementById('bgMusic');
+music.volume=0;
 
 function nextScreen(){
 screens[index].classList.remove('active');
@@ -9,8 +11,29 @@ screens[index].classList.add('active');
 
 if(index===3){
 startTyping();
-music.play().catch(()=>{});
+fadeInMusic();
 }
+}
+
+function toggleMusic(){
+if(music.paused){
+music.play();
+}else{
+music.pause();
+}
+}
+
+function fadeInMusic(){
+music.play().catch(()=>{});
+let vol=0;
+const fade=setInterval(()=>{
+if(vol<0.8){
+vol+=0.02;
+music.volume=vol;
+}else{
+clearInterval(fade);
+}
+},200);
 }
 
 const messages=[
@@ -31,7 +54,6 @@ const fullText="For hurting you and making you feel upset, I'm truly sorry. I ne
 let char=0;
 
 function startTyping(){
-const el=document.getElementById('typing');
 const cursor=document.getElementById('cursor');
 
 const interval=setInterval(()=>{
@@ -43,19 +65,17 @@ clearInterval(interval);
 },35);
 }
 
-// floating hearts
-for(let i=0;i<55;i++){
+for(let i=0;i<65;i++){
 const h=document.createElement('div');
 h.className='floating-heart';
 h.textContent='❤';
 h.style.left=Math.random()*100+'vw';
-h.style.fontSize=10+Math.random()*22+'px';
-h.style.animationDuration=7+Math.random()*12+'s';
+h.style.fontSize=10+Math.random()*25+'px';
+h.style.animationDuration=8+Math.random()*12+'s';
 h.style.animationDelay=Math.random()*10+'s';
 document.body.appendChild(h);
 }
 
-// autoplay fallback
 window.addEventListener("click",function(){
 music.play().catch(()=>{});
 },{once:true});
